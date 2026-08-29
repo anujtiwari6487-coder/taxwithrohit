@@ -1,0 +1,40 @@
+import { z } from "zod";
+import { COOKIE_NAME } from "@shared/const";
+import { getSessionCookieOptions } from "./_core/cookies";
+import { systemRouter } from "./_core/systemRouter";
+import { adminProcedure, publicProcedure, router } from "./_core/trpc";
+import { createLead, listLeads } from "./db";
+
+const leadInput = z.object({
+  name: z.string().trim().min(2, "Please enter your full name").max(255),
+  phone: z.string().trim().min(7, "Please enter a valid contact number").max(32),
+  email: z.string().trim().email("Please enter a valid email address").max(320).optional().or(z.literal("")),
+  message: z.string().trim().min(10, "Please enter at least 10 characters").max(5000),
+});
+
+export const appRouter = router({
+  system: systemRouter,
+  auth: router({
+    me: publicProcedure.query(opts => opts.ctx.user),
+    logout: publicProcedure.mutation(({ ctx }) => {
+      const cookieOptions = getSessionCookieOptions(ctx.req);
+      ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+      return { success: true } as const;
+    }),
+  }),
+  leads: router({
+    create: publicProcedure.input(leadInput).mutation(async ({ input }) => {
+      const leadId = await createLead({
+        name: input.name,
+        phone: input.phone,
+        email: input.email || null,
+        message: input.message,
+        status: "new",
+      });
+      return { success: true as const, leadId };
+    }),
+    list: adminProcedure.query(async () => listLeads()),
+  }),
+});
+
+export type AppRouter = typeof appRouter;

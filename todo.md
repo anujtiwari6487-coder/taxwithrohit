@@ -1,0 +1,41 @@
+# TaxwithRohit Full-Stack Upgrade Roadmap
+
+The goal is to move from a static design replica to a functional business application with backend persistence, lead management, and proper data mapping.
+
+## Data Model: Leads (`leads` table)
+| Field | Type | Description |
+|---|---|---|
+| id | serial | Primary Key |
+| name | varchar(255) | Client full name (required) |
+| phone | varchar(20) | Contact number (required) |
+| email | varchar(255) | Optional for header/footer leads, required for full contact |
+| message | text | Client inquiry (required) |
+| status | varchar(50) | 'new', 'contacted', 'resolved' (default: 'new') |
+| created_at | timestamp | Auto-generated submission time |
+
+## Implementation Steps
+
+### Phase 1: Infrastructure
+- [x] Upgrade project to `web-db-user` using `webdev_add_feature`
+- [x] Initialize database schema for `leads`
+
+### Phase 2: Backend Development
+- [x] Create typed public tRPC lead procedure with validation (Zod)
+- [x] Map frontend fields to backend schema
+- [x] Implement error handling and success responses
+
+### Phase 3: Frontend Integration
+- [x] Refactor `ContactForm` to use the typed tRPC mutation for API submission
+- [x] Add loading states and visual feedback (Toasts)
+- [x] Ensure all forms (Hero and final contact band) map correctly to the same endpoint
+
+### Phase 4: Verification & Testing
+- [x] Test valid submission mapping without inserting fixture data (Vitest mock)
+- [x] Test invalid submission (validation errors) in unit and real HTTP request
+- [x] Verify responsive layout and HMR stability
+- [x] Final production build and checkpoint
+
+## Follow-up verification
+- [x] Re-run mobile responsive verification on the final full-stack build, covering hero form, contact band form, and admin/auth boundary after the tRPC integration
+- [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
+- [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass

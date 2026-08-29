@@ -1,6 +1,8 @@
 /* Ground-truth replication style: preserve taxwithrohit.com structure, navy/teal identity, white editorial spacing, and calm professional-service tone. */
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Facebook, Instagram, Linkedin, Menu, Twitter, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Facebook, Instagram, Linkedin, Loader2, Menu, Twitter, X } from "lucide-react";
+import { toast } from "sonner";
+import { trpc } from "@/lib/trpc";
 
 const heroImage = "/manus-storage/taxwithrohit-hero_d5d30106.jpg";
 const aboutImage = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=612,h=464,fit=crop/AE0oZ0ZDM2hDOpPO/pexels-n-voitkevich-6863515-A0xwEzMjOws1ODpR.jpg";
@@ -12,13 +14,27 @@ function Brand() {
 }
 
 function ContactForm({ compact = false }: { compact?: boolean }) {
-  const [sent, setSent] = useState(false);
-  return <form className={compact ? "contact-form compact" : "contact-form"} onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-    <label>Name*<input required placeholder="Your full name" /></label>
-    <label>{compact ? "Email*" : "Your Contact Number*"}<input required type={compact ? "email" : "tel"} placeholder={compact ? "Your email address" : "Contact Number"} /></label>
-    {compact && <label>Your Contact Number*<input required type="tel" placeholder="Contact Number" /></label>}
-    <label>Message*<textarea required placeholder="Enter your message" rows={compact ? 4 : 3} /></label>
-    <button className="button primary" type="submit">{sent ? "Message Sent" : "Submit"}<ArrowRight size={16} /></button>
+  const submitLead = trpc.leads.create.useMutation({
+    onSuccess: () => toast.success("Thanks — your enquiry has been received."),
+    onError: (error) => toast.error(error.message || "We could not send your enquiry. Please try again."),
+  });
+
+  return <form className={compact ? "contact-form compact" : "contact-form"} onSubmit={(e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const values = new FormData(form);
+    submitLead.mutate({
+      name: String(values.get("name") || ""),
+      phone: String(values.get("phone") || ""),
+      email: compact ? String(values.get("email") || "") : undefined,
+      message: String(values.get("message") || ""),
+    }, { onSuccess: () => form.reset() });
+  }}>
+    <label>Name*<input required name="name" placeholder="Your full name" /></label>
+    {compact ? <label>Email*<input required name="email" type="email" placeholder="Your email address" /></label> : <label>Your Contact Number*<input required name="phone" type="tel" placeholder="Contact Number" /></label>}
+    {compact && <label>Your Contact Number*<input required name="phone" type="tel" placeholder="Contact Number" /></label>}
+    <label>Message*<textarea required name="message" placeholder="Enter your message" rows={compact ? 4 : 3} /></label>
+    <button className="button primary" type="submit" disabled={submitLead.isPending}>{submitLead.isPending ? <><Loader2 size={16} className="spin" /> Sending</> : submitLead.isSuccess ? <>Message Sent <Check size={16} /></> : <>Submit <ArrowRight size={16} /></>}</button>
   </form>;
 }
 
@@ -32,7 +48,7 @@ const services = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <div className="site-shell">
-    <header className="site-header"><div className="header-inner"><Brand /><button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button>
+    <header className="site-header"><div className="header-inner"><Brand /><button className="mobile-menu" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? "nav open" : "nav"}><a href="#home" onClick={() => setMenuOpen(false)}>Home</a><a href="#services" onClick={() => setMenuOpen(false)}>Services <ChevronDown size={13} /></a><a href="#about" onClick={() => setMenuOpen(false)}>About Us</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a><div className="socials"><a aria-label="Facebook" href="https://www.facebook.com/" target="_blank"><Facebook size={16} /></a><a aria-label="Instagram" href="https://www.instagram.com/" target="_blank"><Instagram size={16} /></a><a aria-label="LinkedIn" href="https://www.linkedin.com/" target="_blank"><Linkedin size={16} /></a><a aria-label="Twitter" href="https://www.twitter.com/" target="_blank"><Twitter size={16} /></a></div><a className="header-phone" href="tel:+919125372503">+91 - 9125372503</a></nav>
     </div></header>
 
