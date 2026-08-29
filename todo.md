@@ -39,3 +39,8 @@ The goal is to move from a static design replica to a functional business applic
 - [x] Re-run mobile responsive verification on the final full-stack build, covering hero form, contact band form, and admin/auth boundary after the tRPC integration
 - [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
 - [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
+
+## GitHub repository sync
+- [ ] Inspect the target GitHub repository and confirm its current branch/access state
+- [ ] Replace the repository contents with the completed full-stack TaxwithRohit implementation
+- [ ] Push the replacement code and verify the remote commit and key files
