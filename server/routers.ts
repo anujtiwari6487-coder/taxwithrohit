@@ -2,8 +2,10 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { adminProcedure, publicProcedure, router } from "./_core/trpc";
-import { createLead, listLeads } from "./db";
+import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { createLead, getDb, listLeads } from "./db";
+import { users } from "../drizzle/schema";
+import { eq } from "drizzle-orm";
 
 const leadInput = z.object({
   name: z.string().trim().min(2, "Please enter your full name").max(255),
@@ -34,6 +36,16 @@ export const appRouter = router({
       return { success: true as const, leadId };
     }),
     list: adminProcedure.query(async () => listLeads()),
+  }),
+  user: router({
+    updateRole: protectedProcedure
+      .input(z.object({ role: z.enum(["customer", "ca", "admin", "user"]) }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        await db.update(users).set({ role: input.role }).where(eq(users.id, ctx.user.id));
+        return { success: true };
+      }),
   }),
 });
 

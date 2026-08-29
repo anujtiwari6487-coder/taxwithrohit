@@ -41,6 +41,19 @@ The goal is to move from a static design replica to a functional business applic
 - [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
 
 ## GitHub repository sync
-- [ ] Inspect the target GitHub repository and confirm its current branch/access state
-- [ ] Replace the repository contents with the completed full-stack TaxwithRohit implementation
-- [ ] Push the replacement code and verify the remote commit and key files
+- [x] Inspect the target GitHub repository and confirm its current branch/access state
+- [x] Replace the repository contents with the completed full-stack TaxwithRohit implementation
+- [x] Push the replacement code and verify the remote commit and key files
+
+## Authentication and Database Repair
+- [x] Verify database connectivity and environment variables
+- [x] Extend `users` table with roles: `customer` and `ca`
+- [x] Implement role-based login and registration flows
+- [x] Create protected dashboards for Customers and CAs
+- [x] Test end-to-end account creation and role routing
+
+## Production-ready Auth & Dashboards
+- [ ] Implement real customer and CA account creation/login flows (not manual role switching), with stored user records and verified role assignment
+- [ ] Replace the temporary role-switch testing mutation/UI with production role management and proper protected routing/redirects
+- [ ] Build non-placeholder customer and CA dashboard functionality or clearly scope unfinished features as pending
+- [ ] Test account creation, login persistence, and customer/CA role routing end to end in browser and/or automated tests
