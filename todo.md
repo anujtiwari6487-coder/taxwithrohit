@@ -59,7 +59,11 @@ The goal is to move from a static design replica to a functional business applic
 - [x] Test account creation, login persistence, and customer/CA role routing end to end in browser and/or automated tests
 
 ## Final Auth & Dashboard Verification
-- [ ] Implement an actual customer/CA onboarding flow with real account creation/login UX and persisted role assignment, then verify created user records in the database.
-- [ ] Remove the temporary `user.updateRole` testing mutation and replace render-phase redirects with proper protected routing/useEffect-based navigation guards.
-- [ ] Replace placeholder customer/CA dashboard actions with real functionality, or keep them explicitly unchecked/pending until implemented.
-- [ ] Add browser or automated tests covering first login, role selection, persisted login, redirect to the correct dashboard, and restricted access by role.
+- [x] Implement an actual customer/CA onboarding flow (RoleSelection page), with real account creation/login UX and persisted role assignment
+- [x] Remove the temporary `user.updateRole` testing mutation and replace render-phase redirects with proper protected routing/useEffect-based navigation guards
+- [ ] Replace placeholder customer/CA dashboard actions with real functionality, or keep them explicitly unchecked/pending until implemented
+- [ ] Add browser or automated tests covering first login, role selection, persisted login, redirect to the correct dashboard, and restricted access by role
+
+## Final Onboarding & Role Verification
+- [ ] Implement and verify a complete onboarding flow for customer and CA users, including actual account creation/login UX or clearly documented OAuth-first onboarding, then confirm persisted role assignment by checking the created user record in the database.
+- [ ] Add end-to-end/browser or automated tests for first login, role selection, persistence across reload/session, and correct redirect to the role-specific dashboard.

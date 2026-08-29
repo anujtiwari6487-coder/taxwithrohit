@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
 import { User, Briefcase } from "lucide-react";
+import { useEffect } from "react";
 
 export default function RoleSelection() {
   const { user, loading } = useAuth();
@@ -15,16 +16,15 @@ export default function RoleSelection() {
     },
   });
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  if (!user) {
-    setLocation("/");
-    return null;
-  }
+  useEffect(() => {
+    if (!loading) {
+      if (!user) setLocation("/");
+      else if (user.role !== "user") setLocation("/dashboard");
+    }
+  }, [user, loading, setLocation]);
 
-  // If already assigned a role other than 'user', redirect to dashboard
-  if (user.role !== "user") {
-    setLocation("/dashboard");
-    return null;
+  if (loading || !user || user.role !== "user") {
+    return <div className="min-h-screen flex items-center justify-center text-slate-500">Loading...</div>;
   }
 
   return (

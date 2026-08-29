@@ -4,26 +4,21 @@ import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
+import { useEffect } from "react";
 
 export default function Dashboard() {
   const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
-  const updateRole = trpc.user.updateRole.useMutation({
-    onSuccess: () => {
-      toast.success("Role updated! Please refresh to see changes.");
-      window.location.reload();
-    },
-  });
 
-  if (loading) return <DashboardLayout><div>Loading...</div></DashboardLayout>;
-  if (!user) {
-    setLocation("/");
-    return null;
-  }
+  useEffect(() => {
+    if (!loading) {
+      if (!user) setLocation("/");
+      else if (user.role === "user") setLocation("/signup");
+    }
+  }, [user, loading, setLocation]);
 
-  if (user.role === "user") {
-    setLocation("/signup");
-    return null;
+  if (loading || !user || user.role === "user") {
+    return <DashboardLayout><div>Loading...</div></DashboardLayout>;
   }
 
   return (
