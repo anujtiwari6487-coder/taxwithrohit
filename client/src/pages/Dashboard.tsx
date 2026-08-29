@@ -21,6 +21,11 @@ export default function Dashboard() {
     return null;
   }
 
+  if (user.role === "user") {
+    setLocation("/signup");
+    return null;
+  }
+
   return (
     <DashboardLayout>
       <div className="p-8 space-y-8">
@@ -55,15 +60,19 @@ export default function Dashboard() {
           )}
         </div>
 
-        <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
-          <h3 className="font-bold">Test Role Switching</h3>
-          <p className="text-sm text-slate-500">During testing, you can manually switch your role to see different views:</p>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => updateRole.mutate({ role: "customer" })} disabled={updateRole.isPending}>Set as Customer</Button>
-            <Button variant="outline" size="sm" onClick={() => updateRole.mutate({ role: "ca" })} disabled={updateRole.isPending}>Set as CA</Button>
-            <Button variant="outline" size="sm" onClick={() => updateRole.mutate({ role: "admin" })} disabled={updateRole.isPending}>Set as Admin</Button>
+        {user.role === "customer" && (
+          <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
+            <h3 className="font-bold text-slate-900">Your Recent Activity</h3>
+            <div className="text-sm text-slate-500 italic">No recent activity. Start by uploading your documents.</div>
           </div>
-        </div>
+        )}
+
+        {user.role === "ca" && (
+          <div className="p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
+            <h3 className="font-bold text-slate-900">Pending Approvals</h3>
+            <div className="text-sm text-slate-500 italic">No pending client approvals at this time.</div>
+          </div>
+        )}
       </div>
     </DashboardLayout>
   );

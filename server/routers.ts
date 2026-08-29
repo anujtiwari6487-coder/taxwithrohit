@@ -46,6 +46,14 @@ export const appRouter = router({
         await db.update(users).set({ role: input.role }).where(eq(users.id, ctx.user.id));
         return { success: true };
       }),
+    signup: protectedProcedure
+      .input(z.object({ role: z.enum(["customer", "ca"]) }))
+      .mutation(async ({ ctx, input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        await db.update(users).set({ role: input.role }).where(eq(users.id, ctx.user.id));
+        return { success: true };
+      }),
   }),
 });
 

@@ -55,9 +55,9 @@ export async function upsertUser(user: InsertUser): Promise<void> {
       values.role = "admin";
       updateSet.role = "admin";
     } else {
-      // Default to customer for new signups if not owner
-      values.role = "customer";
-      updateSet.role = "customer";
+      // Default to 'user' so they go through role selection
+      values.role = "user";
+      updateSet.role = "user";
     }
     if (!values.lastSignedIn) values.lastSignedIn = new Date();
     if (Object.keys(updateSet).length === 0) updateSet.lastSignedIn = new Date();

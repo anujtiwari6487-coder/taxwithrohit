@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import LeadsAdmin from "./pages/LeadsAdmin";
 import Dashboard from "./pages/Dashboard";
+import RoleSelection from "./pages/RoleSelection";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -14,6 +15,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/dashboard"} component={Dashboard} />
+      <Route path={"/signup"} component={RoleSelection} />
       <Route path={"/admin/leads"} component={LeadsAdmin} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
