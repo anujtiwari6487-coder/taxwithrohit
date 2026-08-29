@@ -4,7 +4,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { createLead, getDb, listLeads } from "./db";
-import { users } from "../drizzle/schema";
+import { leads, users } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
 
 const leadInput = z.object({
@@ -36,6 +36,14 @@ export const appRouter = router({
       return { success: true as const, leadId };
     }),
     list: adminProcedure.query(async () => listLeads()),
+    updateStatus: adminProcedure
+      .input(z.object({ id: z.number(), status: z.enum(["new", "contacted", "resolved"]) }))
+      .mutation(async ({ input }) => {
+        const db = await getDb();
+        if (!db) throw new Error("Database not available");
+        await db.update(leads).set({ status: input.status }).where(eq(leads.id, input.id));
+        return { success: true };
+      }),
   }),
   user: router({
     signup: protectedProcedure
