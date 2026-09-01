@@ -12,9 +12,19 @@ export default function LeadsAdmin() {
   const [, setLocation] = useLocation();
   const utils = trpc.useUtils();
   const leadsQuery = trpc.leads.list.useQuery();
+  const caListQuery = trpc.leads.caList.useQuery();
+  
   const updateStatus = trpc.leads.updateStatus.useMutation({
     onSuccess: () => {
       toast.success("Status updated");
+      utils.leads.list.invalidate();
+    },
+    onError: (err) => toast.error(err.message),
+  });
+
+  const assignLead = trpc.leads.assign.useMutation({
+    onSuccess: () => {
+      toast.success("Lead assigned");
       utils.leads.list.invalidate();
     },
     onError: (err) => toast.error(err.message),
@@ -67,6 +77,23 @@ export default function LeadsAdmin() {
               {lead.status !== 'new' && (
                 <button title="Reset to New" onClick={() => updateStatus.mutate({ id: lead.id, status: 'new' })} className="p-1 text-slate-400 hover:text-amber-600 transition-colors"><AlertCircle size={16} /></button>
               )}
+            </div>
+            <div className="mt-2">
+              <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Assign CA</label>
+              <select 
+                className="text-xs border rounded p-1 w-full bg-slate-50"
+                value={lead.assignedTo || ""}
+                onChange={(e) => {
+                  const caId = e.target.value ? Number(e.target.value) : null;
+                  assignLead.mutate({ leadId: lead.id, caId });
+                }}
+                disabled={assignLead.isPending}
+              >
+                <option value="">Unassigned</option>
+                {caListQuery.data?.map(ca => (
+                  <option key={ca.id} value={ca.id}>{ca.name || ca.email || `CA #${ca.id}`}</option>
+                ))}
+              </select>
             </div>
           </div>
         </article>)}</div>}

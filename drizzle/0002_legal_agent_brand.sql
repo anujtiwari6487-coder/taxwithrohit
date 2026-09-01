@@ -1,0 +1,2 @@
+ALTER TABLE `leads` ADD `assignedTo` int;--> statement-breakpoint
+ALTER TABLE `leads` ADD CONSTRAINT `leads_assignedTo_users_id_fk` FOREIGN KEY (`assignedTo`) REFERENCES `users`(`id`) ON DELETE no action ON UPDATE no action;

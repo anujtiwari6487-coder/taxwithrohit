@@ -15,6 +15,20 @@
       "when": 1788012500916,
       "tag": "0001_windy_logan",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1788012980801,
+      "tag": "0002_legal_agent_brand",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1788013031150,
+      "tag": "0003_long_tigra",
+      "breakpoints": true
     }
   ]
 }

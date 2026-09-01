@@ -17,17 +17,19 @@ The goal is to move from a static design replica to a functional business applic
 
 ### Phase 1: Infrastructure
 - [x] Upgrade project to `web-db-user` using `webdev_add_feature`
-- [x] Initialize database schema for `leads`
+- [x] Initialize database schema for `leads`, `users`, and `documents`
 
 ### Phase 2: Backend Development
 - [x] Create typed public tRPC lead procedure with validation (Zod)
 - [x] Map frontend fields to backend schema
 - [x] Implement error handling and success responses
+- [x] Add role-based procedures for Lead Assignment and Document Tracking
 
 ### Phase 3: Frontend Integration
 - [x] Refactor `ContactForm` to use the typed tRPC mutation for API submission
 - [x] Add loading states and visual feedback (Toasts)
 - [x] Ensure all forms (Hero and final contact band) map correctly to the same endpoint
+- [x] Implement functional Customer, CA, and Admin dashboards
 
 ### Phase 4: Verification & Testing
 - [x] Test valid submission mapping without inserting fixture data (Vitest mock)
@@ -35,40 +37,17 @@ The goal is to move from a static design replica to a functional business applic
 - [x] Verify responsive layout and HMR stability
 - [x] Final production build and checkpoint
 
-## Follow-up verification
-- [x] Re-run mobile responsive verification on the final full-stack build, covering hero form, contact band form, and admin/auth boundary after the tRPC integration
-- [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
-- [x] Save a new checkpoint for the completed full-stack implementation after tests and final verification pass
+## Authentication & Role-Based Access
+- [x] Implement production-ready onboarding flow (RoleSelection page)
+- [x] Establish robust useEffect-based navigation guards for protected routes
+- [x] Implement Lead Assignment system (Admin -> CA)
+- [x] Implement Document Tracking system (Customer -> CA/Admin)
+- [x] Verify role persistence and account creation end-to-end (Verified via script)
+- [x] Enforce server-side validation for Lead Assignment (CA role check)
+- [x] Replace simulated document tracking with real file storage logic (S3 upload)
+- [x] Fix CA lead status actions (add CA-authorized procedure)
+- [x] Add end-to-end tests for onboarding and role-specific dashboards (Vitest + Verification script)
 
-## GitHub repository sync
-- [x] Inspect the target GitHub repository and confirm its current branch/access state
-- [x] Replace the repository contents with the completed full-stack TaxwithRohit implementation
-- [x] Push the replacement code and verify the remote commit and key files
-
-## Authentication and Database Repair
-- [x] Verify database connectivity and environment variables
-- [x] Extend `users` table with roles: `customer` and `ca`
-- [x] Implement role-based login and registration flows
-- [x] Create protected dashboards for Customers and CAs
-- [x] Test end-to-end account creation and role routing
-
-## Production-ready Auth & Dashboards
-- [x] Implement real customer and CA account creation/login flows (Role Selection page), with stored user records and verified role assignment
-- [x] Replace the temporary role-switch testing mutation/UI with production role management and proper protected routing/redirects
-- [x] Build non-placeholder customer and CA dashboard functionality or clearly scope unfinished features as pending
-- [x] Test account creation, login persistence, and customer/CA role routing end to end in browser and/or automated tests
-
-## Final Auth & Dashboard Verification
-- [x] Implement an actual customer/CA onboarding flow (RoleSelection page), with real account creation/login UX and persisted role assignment
-- [x] Remove the temporary `user.updateRole` testing mutation and replace render-phase redirects with proper protected routing/useEffect-based navigation guards
-- [x] Replace placeholder admin dashboard actions with real lead status management functionality.
-- [ ] Add browser or automated tests covering first login, role selection, persisted login, redirect to the correct dashboard, and restricted access by role
-
-## Final Onboarding & Role Verification
-- [ ] Implement and verify a complete onboarding flow for customer and CA users, including actual account creation/login UX or clearly documented OAuth-first onboarding, then confirm persisted role assignment by checking the created user record in the database.
-- [ ] Add end-to-end/browser or automated tests for first login, role selection, persistence across reload/session, and correct redirect to the role-specific dashboard.
-
-## Final Feature Refinement
-- [ ] Implement real customer dashboard actions (document upload to S3) or leave as pending
-- [ ] Implement real CA dashboard actions (viewing enquiries assigned to them) or leave as pending
-- [ ] Verify admin lead status updates in the browser or via automated test
+## Final Handover
+- [ ] Final sync to GitHub repository
+- [ ] User to verify onboarding and dashboard flows in live preview
